@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🌸 Study.exe</title>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Floating background emojis (populated by JS) -->
+  <div class="floating-bg" id="floatingBg"></div>
+
+  <!-- ── App Window ── -->
+  <div class="app-window" id="appWindow">
+
+    <!-- Title Bar -->
+    <div class="title-bar">
+      <span class="title-bar-title">🌸 Study.exe</span>
+      <div class="title-bar-right">
+        <button class="dark-toggle" id="darkToggle" onclick="toggleDark()" title="Toggle dark mode">☀️</button>
+        <div class="window-controls">
+          <button class="win-btn red"    title="Close">✕</button>
+          <button class="win-btn yellow" title="Minimize">−</button>
+          <button class="win-btn green"  title="Maximize">□</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+
+      <!-- Mode Tabs -->
+      <div class="mode-tabs">
+        <button class="mode-tab active" id="studyTab" onclick="switchMode('study')">🎀 Study (25 min)</button>
+        <button class="mode-tab"        id="breakTab" onclick="switchMode('break')">☕ Break (5 min)</button>
+      </div>
+
+      <!-- Timer Box -->
+      <div class="timer-box">
+        <div class="session-label" id="sessionLabel">study session</div>
+        <div class="timer-display" id="timerDisplay">
+          25:00<span class="blink-cursor">|</span>
+        </div>
+        <div class="progress-bar">
+          <div class="progress-fill" id="progressFill" style="width:100%"></div>
+        </div>
+        <div class="motivation-text" id="motivationText">ready to bloom? 🌸 press start!</div>
+        <div class="btn-row">
+          <button class="ctrl-btn btn-start" id="startBtn" onclick="handleStart()">▶ Start</button>
+          <button class="ctrl-btn btn-pause" id="pauseBtn" onclick="handlePause()" style="display:none">⏸ Pause</button>
+          <button class="ctrl-btn btn-reset" onclick="handleReset()">🔄 Reset</button>
+        </div>
+      </div>
+
+      <!-- Streak Card -->
+      <div class="section-card">
+        <div class="section-title">✨ study streak</div>
+        <div class="streak-row">
+          <div class="streak-count">
+            <span class="streak-fire">🔥</span>
+            <span id="streakCount">0</span> days
+          </div>
+          <div class="sessions-info">
+            <div id="sessionsToday">0 sessions today</div>
+            <div id="totalSessions" class="total-label">0 total</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Badge Collection -->
+      <div class="section-card">
+        <div class="section-title">🏅 badge collection</div>
+        <div class="badges-grid" id="badgesGrid"></div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Session-complete popup -->
+  <div class="popup-overlay" id="popupOverlay">
+    <div class="popup-card">
+      <div class="popup-emoji"  id="popupEmoji">💗</div>
+      <div class="popup-title"  id="popupTitle">session complete!</div>
+      <div class="popup-msg"    id="popupMsg">good job!! take a break 💗</div>
+      <button class="popup-close" onclick="closePopup()">let's go! ✨</button>
+    </div>
+  </div>
+
+  <!-- Confetti container (populated by JS) -->
+  <div class="confetti-container" id="confettiContainer"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
